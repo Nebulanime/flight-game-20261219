@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURORA RUNNER — 12 Rings, 5 Valleys, 4 Aircraft, 1 Runway</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="Aurora Runner flight game">
+  <canvas id="sky" width="1280" height="720"></canvas>
+
+  <!-- top instrument bar: always lit, readable shrunk -->
+  <header id="hud-top" class="hud">
+    <div class="gauge" id="g-alt"><label>ALTITUDE</label><strong id="hud-alt">0 ft</strong><small id="hud-vs">VS 0</small></div>
+    <div class="gauge" id="g-spd"><label>AIRSPEED</label><strong id="hud-spd">0 kt</strong><small id="hud-thr">THR 0%</small></div>
+    <div class="gauge wide" id="g-hdg"><label>HEADING</label><strong id="hud-hdg">090° E</strong>
+      <div id="compass-tape" aria-hidden="true"></div>
+    </div>
+    <div class="gauge" id="g-ring"><label>NEXT RING</label><strong id="hud-ring">— / 12</strong><small id="hud-ring-dist">— m</small></div>
+    <div class="gauge" id="g-score"><label>SCORE</label><strong id="hud-score">0</strong><small id="hud-combo">COMBO ×1</small></div>
+    <div class="gauge" id="g-time"><label>TIME</label><strong id="hud-time">0:00</strong><small id="hud-course">TERRACE DAWN</small></div>
+  </header>
+
+  <!-- left systems column -->
+  <aside id="hud-left" class="hud">
+    <div class="sys"><label>FUEL</label><div class="bar"><i id="bar-fuel"></i></div><span id="hud-fuel">100%</span></div>
+    <div class="sys"><label>HULL</label><div class="bar hull"><i id="bar-hull"></i></div><span id="hud-hull">100%</span></div>
+    <div class="sys"><label>BOOST</label><div class="bar boost"><i id="bar-boost"></i></div><span id="hud-boost">READY</span></div>
+    <div class="chips">
+      <span id="chip-gear" class="chip on">GEAR ▼</span>
+      <span id="chip-flaps" class="chip">FLAPS</span>
+      <span id="chip-cam" class="chip on">CHASE CAM</span>
+    </div>
+    <div id="wind-box"><label>WIND</label><strong id="hud-wind">→ 6 kt</strong><small id="hud-wind-note">gusts in the valley</small></div>
+    <canvas id="horizon-mini" width="132" height="92" aria-label="Artificial horizon"></canvas>
+  </aside>
+
+  <!-- right navigation column -->
+  <aside id="hud-right" class="hud">
+    <canvas id="minimap" width="196" height="252" aria-label="Course minimap"></canvas>
+    <div id="next-arrow-box"><span id="next-arrow">➤</span><div><label>NEXT RING</label><strong id="hud-next">RING 1 · 420 m</strong></div></div>
+    <div id="stars-box"><label>STAR BEACONS</label><strong id="hud-stars">☆☆☆☆☆☆☆☆ 0/8</strong></div>
+    <div id="quest-mini"><label>QUEST</label><span id="hud-quest">Clean sweep — 12/12 rings</span></div>
+  </aside>
+
+  <div id="banner" class="hidden" role="status"></div>
+  <div id="warning" class="hidden" role="alert"></div>
+  <div id="approach" class="hidden"></div>
+
+  <section id="overlay"></section>
+
+  <footer id="hud-bottom" class="hud">
+    <span><b>↑↓</b> pitch</span><span><b>←→</b> roll</span><span><b>Shift/Ctrl</b> throttle</span>
+    <span><b>A/D</b> rudder</span><span><b>F</b> flaps</span><span><b>G</b> gear</span>
+    <span><b>Space</b> boost</span><span><b>C</b> camera</span><span><b>P</b> pause</span>
+    <span><b>M</b> mute</span><span><b>H</b> help</span><span class="grow"></span>
+    <span id="hud-plane">KESTREL · mail run</span>
+  </footer>
+</main>
+<script src="js/rng.js"></script>
+<script src="js/courses.js"></script>
+<script src="js/aircraft.js"></script>
+<script src="js/terrain.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/flight.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/input.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
